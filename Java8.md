@@ -168,3 +168,80 @@ public class SupplierFunctional {
 	}
 }
 ```
+
+## Common use cases and few Examples:
+```java
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.function.Predicate;
+
+public class LambdaExamples {
+
+	public static void main(String[] args) {
+
+		List<Student> students = new ArrayList<Student>(Arrays.asList(new Student("Madhu", "Reddy", 30), new Student("Ravi", "Caroll", 40),
+				new Student("Chandra", "Carly", 50), new Student("Ankit", "Reddy", 30),
+				new Student("Raju", "Reddy", 40)));
+
+		// Java7 Sorting
+		Collections.sort(students, new Comparator<Student>() {
+			@Override
+			public int compare(Student s1, Student s2) {
+				return s1.getFname().compareTo(s2.getFname());
+			}
+		});
+		//After Sorting printing students with Java 7
+		System.out.println(students);
+		
+		
+		students.add(new Student("Dil", "Raju", 53));
+		System.out.println(students);
+		
+		//Java  8
+		Collections.sort(students, (s1, s2) -> s1.getFname().compareTo(s2.getFname()));
+		System.out.println(students);
+		
+		System.out.println("Print Names that have last name starts with C using Java 6");
+		for(Student student:students){
+			if(student.getLname().startsWith("C")){
+				System.out.println(student);
+			}
+		}
+		
+		System.out.println("Print Names that have last name starts with C using Java 7");
+		printAllNamesStartsC7Adv(students , new Condition() {		
+			@Override
+			public boolean test(Student s) {				
+				return s.getLname().startsWith("C");
+			}
+		});
+		
+		System.out.println("Print Names that have last name starts with C using Java 8");
+		Predicate<Student> studentPredicate= studnet -> studnet.getLname().startsWith("C");
+		for(Student student:students){
+			if(studentPredicate.test(student)){
+				System.out.println(student);
+			}
+		}
+		
+		
+	}
+
+	private static void printAllNamesStartsC7Adv(List<Student> students, Condition condition) {
+		for(Student student:students){
+			if(condition.test(student)){
+				System.out.println(student);
+			}
+		}
+		
+	}
+
+}
+
+interface Condition{
+	boolean test(Student s);
+}
+```
