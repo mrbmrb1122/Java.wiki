@@ -226,6 +226,14 @@ public class LambdaExamples {
 				System.out.println(student);
 			}
 		}
+
+                System.out.println("Sorting with Comparator.comparing ");		
+		students.sort(Comparator.comparing(Student::getFname));
+		System.out.println(students);
+          
+                System.out.println("Reversing order Sorting with Comparator.comparing ");		
+		students.sort(Comparator.comparing(Student::getFname).reversed());
+		System.out.println(students);
 		
 		
 	}
