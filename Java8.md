@@ -57,25 +57,33 @@ public interface Predicate<T> {
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
+
 public class PridicateExamples {
+
 	public static void main(String args[]) {
+
 		List<Integer> list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
 
 		System.out.println("Display all numbers > 5 in list");
 		Predicate<Integer> greaterthan = i -> i > 5;
-		checkList(list, greaterthan);
 
-		System.out.println("\nDisplay all numbers < 5 in list");
-		Predicate<Integer> lessthan = i -> i <= 5;
-		checkList(list, lessthan);
-	}
-	private static void checkList(List<Integer> list, Predicate<Integer> predicate) {
 		for (Integer value : list) {
-			if (predicate.test(value)) {
+			if (greaterthan.test(value)) {
 				System.out.print(" " + value);
 			}
 		}
+
+		System.out.println("\nDisplay all numbers < 5 in list");
+		Predicate<Integer> lessthan = i -> i <= 5;
+
+		for (Integer value : list) {
+			if (lessthan.test(value)) {
+				System.out.print(" " + value);
+			}
+		}
+
 	}
+
 }
 ```
 ### 2. Function
