@@ -94,3 +94,77 @@ public interface Function<T, R> {
     R apply(T t);
 }
 ```
+#### Example:
+Customer POJO Object with just setters and getters.
+```java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+
+public class FunctionaExample {
+
+	public static void main(String[] args) {
+
+		List<Customer> customers = new ArrayList<>();
+		customers.add(new Customer("Jack", "Smith"));
+		customers.add(new Customer("Adam", "Johnson"));
+
+		Function<Customer, String> custFunction = (customer) -> {
+			return customer.getfName() + customer.getlName();
+		};
+		
+		for(Customer customerObj: customers){
+			System.out.println(custFunction.apply(customerObj));
+		}
+	}
+}
+```
+
+### 3. Consumer
+Consumer can be used in all contexts where an object needs to be consumed,i.e. taken as input, and some operation is to be performed on the object without returning any result.
+```java
+@FunctionalInterface
+public interface Consumer<T> {
+    void accept(T t);
+}
+```
+#### Example:
+```java
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Consumer;
+public class ConsumerExample {
+	public static void main(String[] args) {
+		List<String> names = Arrays.asList("Madhu", "Sirisha", "Bhavya");
+
+		Consumer<String> namesFunctionalInter = (name) -> System.out.println(name);
+		for (String name : names) {
+			namesFunctionalInter.accept(name);
+		}
+	}
+}
+```
+### 4. Supplier 
+T get(): This abstract method does not accept any argument but instead returns newly generated values, T, in the stream.
+```java
+@FunctionalInterface
+public interface Supplier<T> {
+    T get();
+}
+```
+#### Example:
+```java
+import java.util.function.Supplier;
+public class SupplierFunctional {
+	public static void main(String[] args) {
+		Supplier<String> supplier = () -> "Madhu Bhavanam";
+		System.out.println(supplier.get());
+		
+		Supplier < Student > student = () -> {
+			return new Student("Varun", "Aare");
+		};
+		Student newStudent= student.get();
+		System.out.println(newStudent.getFname() +" "+newStudent.getLname());
+	}
+}
+```
