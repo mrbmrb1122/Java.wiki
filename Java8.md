@@ -38,10 +38,34 @@ public static void main(String[] args) {
 ### java.util.function Package
 Java 8 provides the java.util.function package with a number of standard functional interfaces which are designed as a starter set for developers, these are some of them:
  - Predicate<T>: Represents a predicate (boolean-valued function) of one argument, functional method: **test(Object).**
- -  Consumer<T>: Represents an operation that accepts a single input argument and returns no result, functional method: **accept(Object)**.
- - Function<T,R>: Represents a function that accepts one argument and produces a result, functional method: **apply(Object).**
- - Supplier<T>: Provides an instance of a T (such as a factory), functional method: **get().**
 
+```java
+@FunctionalInterface
+public interface Predicate<T> {
+    boolean test(T t);
+}
+```
+ -  Consumer<T>: Represents an operation that accepts a single input argument and returns no result, functional method: **accept(Object)**.
+```java
+@FunctionalInterface
+public interface Consumer<T> {
+    void accept(T t);
+}
+```
+ - Function<T,R>: Represents a function that accepts one argument and produces a result, functional method: **apply(Object).**
+```java
+@FunctionalInterface
+public interface Function<T, R> {   
+    R apply(T t);
+}
+```
+ - Supplier<T>: Provides an instance of a T (such as a factory), functional method: **get().**
+```java
+@FunctionalInterface
+public interface Supplier<T> {
+    T get();
+}
+```
 This tutorial introduces 2 functional interfaces: Predicate and Function.
 
 ### 1. Predicate
