@@ -56,7 +56,7 @@ Function<String, Job> jobCreator = Job::new;
 Function<String, Job> jobCreator2 = (jobName) -> return new Job(jobName);
 ```
 
-### Static Method Reference Examples:
+### 1.  Static Method Reference Examples:
 ```Java
 import java.util.function.BiFunction;
 public class MethodReferenceExample {	
@@ -91,4 +91,42 @@ public class MethodReferenceExample {
 interface SayHello{
    void say();
 }
+```
+## 2. Reference to an Instance Method Examples:
+```Java
+import java.util.function.BiFunction;
+public class MethodReferenceExample {	
+public void sayHi(){
+	System.out.println("Hi");
+}	
+public int Mul(int a, int b){  
+	return a*b;  
+}  	
+public float Mul(int a, float b) {
+	return a * b;
+}
+public static void main(String[] args) {		
+//both below are equal
+	//SayHello hello= ()->sayHello();
+	SayHello hello=new MethodReferenceExample()::sayHi;
+	hello.say();
+	
+	//Using built in Functional interfaces
+	MethodReferenceExample refExample= new MethodReferenceExample();
+	//BiFunction<Integer, Integer, Integer> biFunction= (a, b)-> refExample.Mul(a, b);
+	BiFunction<Integer, Integer, Integer> biFunction= refExample::Mul;
+	int result= biFunction.apply(10, 20);
+	System.out.println(result);
+	
+	BiFunction<Integer, Float, Float> biFunctionFloat= (a, b)-> refExample.Mul(a, b);
+	//BiFunction<Integer, Float, Float> biFunctionFloat= new MethodReferenceExample()::Mul;
+	float resultFloat= biFunctionFloat.apply(10, 20.5f);
+	System.out.println(resultFloat);
+}
+}
 
+interface SayHello{
+void say();
+}
+
+```
