@@ -55,3 +55,40 @@ Function<String, Job> jobCreator = Job::new;
 //the above function is equivalent to
 Function<String, Job> jobCreator2 = (jobName) -> return new Job(jobName);
 ```
+
+### Static Method Reference Examples:
+```Java
+import java.util.function.BiFunction;
+public class MethodReferenceExample {	
+  public static void sayHello(){
+	System.out.println("Hello");
+  }	
+  public static int add(int a, int b){  
+	return a+b;  
+  }  	
+  public static float add(int a, float b) {
+	return a + b;
+  }
+  public static void main(String[] args) {		
+	//both below are equal
+	//SayHello hello= ()->sayHello();
+	SayHello hello=MethodReferenceExample::sayHello;
+	hello.say();
+	
+	//Using built in Functional interfaces
+	BiFunction<Integer, Integer, Integer> biFunction= (a, b)-> add(a, b);
+	//BiFunction<Integer, Integer, Integer> biFunction= MethodReferenceExample::add;
+	int result= biFunction.apply(10, 20);
+	System.out.println(result);
+	
+	//BiFunction<Integer, Float, Float> biFunctionFloat= (a, b)-> add(a, b);
+	BiFunction<Integer, Float, Float> biFunctionFloat= MethodReferenceExample::add;
+	float resultFloat= biFunctionFloat.apply(10, 20.5f);
+	System.out.println(resultFloat);
+}
+}
+
+interface SayHello{
+   void say();
+}
+
