@@ -128,5 +128,22 @@ public static void main(String[] args) {
 interface SayHello{
 void say();
 }
-
+```
+## 4. Reference to a Constructor Examples:
+```java
+interface Messageable{  
+    Message getMessage(String msg);  
+}  
+class Message{  
+    Message(String msg){  
+        System.out.print(msg);  
+    }  
+}  
+public class MethodReferenceExample {  
+    public static void main(String[] args) {
+        Messageable hello = Message::new;
+        //Messageable hello = (msg) -> new Message(msg);
+        hello.getMessage("Hello");  
+    }  
+}
 ```
