@@ -103,18 +103,18 @@ public class StearmsAndForEach {
 	Student lessAgeStudent = students.stream().min((s1, s2) -> s1.getAge() - s2.getAge()).orElse(null);
 	System.out.println(lessAgeStudent);
 
-		//Max: finding max age with max , Comparator.comparing()
-		System.out.println("finding max age with max , Comparator.comparing()");
-		Student maxAgeStudent = students.stream().max(Comparator.comparing( student -> student.getAge())).orElse(null);
-		System.out.println(maxAgeStudent);
-		
-		//reduce: performs a reduction on the elements of the stream
-		//Syntax: reduce(BinaryOperator accumulator)
-		int[] array = {23,43,56,97,32};
-		Arrays.stream(array).reduce((x,y) -> x+y).ifPresent(s -> System.out.println(s)); //OP= 251
-		//Syntax 2: reduce(T identity, BinaryOperator<T> accumulator)    // Identity and Accumulator
-		int sum = Arrays.stream(array).reduce(100, (x,y) -> x+y);
-		System.out.println(sum);  // OP= 351
+//Max: finding max age with max , Comparator.comparing()
+System.out.println("finding max age with max , Comparator.comparing()");
+Student maxAgeStudent = students.stream().max(Comparator.comparing( student -> student.getAge())).orElse(null);
+System.out.println(maxAgeStudent);
+
+//reduce: performs a reduction on the elements of the stream
+//Syntax: reduce(BinaryOperator accumulator)
+int[] array = {23,43,56,97,32};
+Arrays.stream(array).reduce((x,y) -> x+y).ifPresent(s -> System.out.println(s)); //OP= 251
+//Syntax 2: reduce(T identity, BinaryOperator<T> accumulator)    // Identity and Accumulator
+int sum = Arrays.stream(array).reduce(100, (x,y) -> x+y);
+System.out.println(sum);  // OP= 351
 		
 		//Advanced collect : Joining
 		System.out.println("Advanced collect : Joining example");
