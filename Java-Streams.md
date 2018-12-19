@@ -23,45 +23,44 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class StearmsAndForEach {
+   public static void main(String[] args) {
 
-	public static void main(String[] args) {
+      List<Student> students = new ArrayList<Student>(Arrays.asList(new Student("Madhu", "Reddy", 30),
+		new Student("Ravi", "Caroll", 42), new Student("Chandra", "Carly", 50),
+		new Student("Sirisha", "Reddy", 32), new Student("Raju", "Reddy", 40)));
 
-		List<Student> students = new ArrayList<Student>(Arrays.asList(new Student("Madhu", "Reddy", 30),
-				new Student("Ravi", "Caroll", 42), new Student("Chandra", "Carly", 50),
-				new Student("Sirisha", "Reddy", 32), new Student("Raju", "Reddy", 40)));
+	// Java 8 with more clear
+	Comparator<Student> comparator = (s1, s2) -> s1.getFname().compareTo(s2.getFname());
+	Collections.sort(students, comparator);
+	
+	Consumer<Student> consumnerFunction = student -> System.out.println(student.getFname() + " " + student.getLname());
+	students.forEach(consumnerFunction);
+	
+	System.out.println("Print Names which are first names starts with R");
+		
+	Predicate<Student> studentPredicate = student -> student.getFname().startsWith("R");
+	for(Student student:students){
+		if(studentPredicate.test(student)){
+			System.out.println(student.getFname());
+		}
+	}		
 
-		// Java 8 with more clear
-		Comparator<Student> comparator = (s1, s2) -> s1.getFname().compareTo(s2.getFname());
-		Collections.sort(students, comparator);
+	//Streams Examples 
+	System.out.println("Streams Examples");
+	students.stream().filter(student -> student.getFname().startsWith("R")).forEach(student -> System.out.println(student));
 		
-		Consumer<Student> consumnerFunction = student -> System.out.println(student.getFname() + " " + student.getLname());
-		students.forEach(consumnerFunction);
+	students.stream().sorted((s1, s2) -> s1.getFname().compareTo(s2.getFname())).forEach(student ->System.out.println(student));
 		
-		System.out.println("Print Names which are first names starts with R");
-		
-		Predicate<Student> studentPredicate = student -> student.getFname().startsWith("R");
-		for(Student student:students){
-			if(studentPredicate.test(student)){
-				System.out.println(student.getFname());
-			}
-		}		
-
-		//Streams Examples 
-		System.out.println("Streams Examples");
-		students.stream().filter(student -> student.getFname().startsWith("R")).forEach(student -> System.out.println(student));
-		
-		students.stream().sorted((s1, s2) -> s1.getFname().compareTo(s2.getFname())).forEach(student ->System.out.println(student));
-		
-		boolean isMexists= students.stream().allMatch(student -> student.getFname().contains("a"));
-		System.out.println("Is M exists in First name = "+ isMexists);
-		
-		//Both are same 
-		Stream.of("one", "two", "three", "four").filter(e -> e.length() > 3).map(e-> e.toUpperCase()).sorted().forEach( s -> System.out.println(s));
+	boolean isMexists= students.stream().allMatch(student -> student.getFname().contains("a"));
+	System.out.println("Is M exists in First name = "+ isMexists);
+	
+	//Both are same 
+	Stream.of("one", "two", "three", "four").filter(e -> e.length() > 3).map(e-> e.toUpperCase()).sorted().forEach( s -> System.out.println(s));
         Stream.of("one", "two", "three", "four").filter(e -> e.length() > 3).map(String::toUpperCase).sorted().forEach(System.out::println);
 		
-        Arrays.stream(new String[]{"Madhu", "Bhavanam"}).sorted().forEach(System.out::println); // OP= Bhavanam Madhu
+       Arrays.stream(new String[]{"Madhu", "Bhavanam"}).sorted().forEach(System.out::println); // OP= Bhavanam Madhu
 		
-        Arrays.stream(new int[] {1, 2, 3}).map(n -> 2 * n + 1).average().ifPresent(System.out::println); //OP= 5.0
+       Arrays.stream(new int[] {1, 2, 3}).map(n -> 2 * n + 1).average().ifPresent(System.out::println); //OP= 5.0
         
         // Collect: Collect 
         System.out.println("Collect and print all student who is age greater than 40");
@@ -82,27 +81,27 @@ public class StearmsAndForEach {
 		List<String> namesFlatStream = namesNested.stream().flatMap(Collection::stream).collect(Collectors.toList());
 
         
-        //peek:forEach() is terminal operation, if we do foreach, we can't do any other operations after that. 
-		//sometimes we need to perform multiple operations on each element. That time we can use peek
-		students.stream().filter( student-> student.getAge()>30).forEach(e-> System.out.println(e)); //after this we can't be able to do any stream operations.
-		//so to overcome this problem, we will use peek
-		System.out.println("Peek example");
-		students.stream().filter( student-> student.getAge()>30).peek(e-> System.out.println(e)).filter(e->e.getFname().startsWith("S")).forEach(s->System.out.println(s));
+       //peek:forEach() is terminal operation, if we do foreach, we can't do any other operations after that. 
+	//sometimes we need to perform multiple operations on each element. That time we can use peek
+	students.stream().filter( student-> student.getAge()>30).forEach(e-> System.out.println(e)); //after this we can't be able to do any stream operations.
+	//so to overcome this problem, we will use peek
+	System.out.println("Peek example");
+	students.stream().filter( student-> student.getAge()>30).peek(e-> System.out.println(e)).filter(e->e.getFname().startsWith("S")).forEach(s->System.out.println(s));
 		
 		
-		//sorted : with comparator
-		List<Student> studentsList = students.stream().sorted((e1, e2) -> e1.getFname().compareTo(e2.getFname()))
-				.collect(Collectors.toList());
+	//sorted : with comparator
+	List<Student> studentsList = students.stream().sorted((e1, e2) -> e1.getFname().compareTo(e2.getFname()))
+			.collect(Collectors.toList());
 		
-		//Limit and skip: short-circuiting operations. skip() to skip first 2 elements, limit() to limit to 2
-		System.out.println("short-circuiting operations example");
-		List<Student> skipfirst2andLimitTO2= students.stream().skip(2).limit(2).collect(Collectors.toList());
-		skipfirst2andLimitTO2.forEach(st -> System.out.println(st));
-		
-		//min and max: return the minimum and maximum element in the stream respectively
-		System.out.println("Stream Min example ");
-		Student lessAgeStudent = students.stream().min((s1, s2) -> s1.getAge() - s2.getAge()).orElse(null);
-		System.out.println(lessAgeStudent);
+	//Limit and skip: short-circuiting operations. skip() to skip first 2 elements, limit() to limit to 2
+	System.out.println("short-circuiting operations example");
+	List<Student> skipfirst2andLimitTO2= students.stream().skip(2).limit(2).collect(Collectors.toList());
+	skipfirst2andLimitTO2.forEach(st -> System.out.println(st));
+	
+	//min and max: return the minimum and maximum element in the stream respectively
+	System.out.println("Stream Min example ");
+	Student lessAgeStudent = students.stream().min((s1, s2) -> s1.getAge() - s2.getAge()).orElse(null);
+	System.out.println(lessAgeStudent);
 
 		//Max: finding max age with max , Comparator.comparing()
 		System.out.println("finding max age with max , Comparator.comparing()");
