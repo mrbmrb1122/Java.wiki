@@ -24,6 +24,26 @@ Use checked exceptions where you know how to handle the exception, that is, when
 
 Use unchecked exceptions for all the problems you don't know what to do with, and let them propagate out to the point where you can do something with them, even if it's just to log something like "the program failed/can't handle this HTTP request because..."
 
+#### Try with Resources: Java 7
+````Java
+try(BufferReader br= new BufferReader(new FileReader("FilPath"))){
+}
+````
+Java automatically clears/close the br object with Try resource instead of specifing in Finally. 
+
+#### How Try with Resources will work?
+By using AutoClosable interface.
+Public interface AutoCloseable(){
+void close throws Excetpion()
+}
+
+#### Exception Handling best practices:
+- Never Hide exceptions
+- Do not use excetpion handling for flow control in a program. Performance impact. 
+- Think about the user. What does the usee want to see if there is an exception. 
+- Have global Exception handling and Hirarichy the exceptions. 
+
+
 Example:
 ````Java
 package com.exception;
