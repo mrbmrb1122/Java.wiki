@@ -1,5 +1,0 @@
-- **Java 8**
-  - **[Functional Interfaces](https://github.com/mrbmrb1122/Java8/wiki/Java8)**
-  - **[Method-Reference](https://github.com/mrbmrb1122/Java8/wiki/Method-Reference)**
-  - **[Java Streams](https://github.com/mrbmrb1122/Java/wiki/Java-Streams)**
-- **Java 9**
