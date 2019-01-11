@@ -64,8 +64,27 @@ If element is added without specifying position- it is added at the end
 Insertion and Deletion are slower compared to LinkedList. 
 // Its not thread safe.
 </pre>
+#### Vector:Implements List
 <pre>
+Its thread safe. All methods we will see with synchronized.
+
+LinkedList: Implements List and Queue
+Elements are doubly linked
+Idela choice to implement stack or Queue
+Iteration is slower than the Array list
+Fast Insertion and Deletion
 </pre>
+#### Set and SortedSet:
+<pre>
+It doesn't allow duplicates.
+SortedSet: Its a interface
+Sorting.
+Maintains sorted order
+NavigableSet: Its a interface 
+NavigableSet extends SortedSet
+It will provides some extra navigation methods..Smaller than some element, bigger than some element.
+</pre>
+
 <pre>
 </pre>
 <pre>
