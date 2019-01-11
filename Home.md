@@ -66,9 +66,10 @@ Insertion and Deletion are slower compared to LinkedList.
 </pre>
 #### Vector:Implements List
 <pre>
-Its thread safe. All methods we will see with synchronized.
-
-LinkedList: Implements List and Queue
+Vector Its thread safe. All methods we will see with synchronized.
+</pre>
+#### LinkedList: Implements List and Queue
+<pre>
 Elements are doubly linked
 Idela choice to implement stack or Queue
 Iteration is slower than the Array list
@@ -85,7 +86,62 @@ NavigableSet extends SortedSet
 It will provides some extra navigation methods..Smaller than some element, bigger than some element.
 </pre>
 
+#### LinkedHashset: 
 <pre>
+LinkedHashset: Implements Set
+No Duplicates, but ordered
+Maintains the insertion order. 
+unsorted uses hashcode
 </pre>
+
 <pre>
+Treeset:Implements Set, NavigableSet
+No duplicates. Sorted in natural order
+
+
+Queue:  
+Arranged in order of processing- A to-do list example
+
+Deque: Double Ended Queue
+Actually we can insert or delete elements both sides of queue either from first or last.
+It supports remove/add 
+
+BlockingQueue:
+Queue with wait feature....it will wait until an element is available. 
+
+PriorityQueue: implements Queue
+Sorted Natural order
+
+
+
+Map: its a interface
+SortedMap: its a Interface
+NavigableMap : its Interface and implements from SortedMap
+HashMap:
+Unsorted, unordered
+
+Hashtable:
+Synchronized- thread safe
+Unsorted, unordered 
+HashMap allows a key with null value, but hashtable doesn't allow
+
+LinkedHashMap:
+Insetion order is maintained. 
+Slower insertion and deletion.
+faster iteration
+
+TreeMap: Implements Map, and NavigableMap
+Sorted order is maintained
+Implements NavigableMap.
+
+Hashtable:
+
+
+Static methods present in the Collections:
+static int binarySearch(List, Key) - Can be used only on Sorted List
+static int binarySearch(List, Key, Comparator)
+Static void reverse(List)  - Reverse the order of element in list
+static comparator reverseOrder()
+static void sort(List)
+static void sort(List, Comparator)
 </pre>
